@@ -46,12 +46,104 @@ Landau Solid Node (LSN) adds real CAD solids to Houdini. Every operation is a na
 
 ## Download
 
-No public build yet. The installer will appear on the [Releases](../../releases) page.
+Get the installer from the [Releases](../../releases/latest) page: `LandauSolidNode-<version>-houdini22.0.508-win64.exe`.
+
+This is an early development build. Expect rough edges; scenes made with it may need fixing in later versions.
 
 ## Requirements
 
 - Windows x64
 - Houdini 22.0.508 — each build is tied to one Houdini version
+
+## Install
+
+1. Close Houdini.
+2. Run the installer. It needs no administrator rights and installs for the current user.
+3. Start Houdini. The **Landau Solid Node** shelf appears; press **CAD Mode** on it or `Ctrl+Shift+C`.
+
+The installer puts the plugin in the folder you choose and adds one file, `LandauSolidNode.json`, to `Documents\houdini22.0\packages`. Uninstall from Windows "Installed apps"; both are removed.
+
+OpenCascade and PlaneGCS are installed as separate DLLs in `houdini\dso\lsn_deps` and can be replaced with your own builds of the same versions.
+
+## Navigation and controls
+
+### Camera
+
+Camera navigation is standard Houdini: hold `Alt` (or `Space`) and drag with the left button to tumble, middle button to pan, right button to dolly; the mouse wheel zooms.
+
+### CAD mode
+
+`Ctrl+Shift+C` turns CAD mode on and off. While it is on, a command bar sits at the bottom of the viewport, and the keys below replace Houdini's viewport keys. When you turn the mode off, Houdini's own keys come back.
+
+`Tab` in the viewport opens the command search: type a name in English or Russian, `Enter` runs the command.
+
+### Selecting
+
+With no tool active you are in **LSN Select**.
+
+| Action | Result |
+|---|---|
+| Move the mouse | The edge, face or body under the cursor is highlighted |
+| Click / `Shift`+click / `Ctrl`+click | Select / add / remove |
+| Drag on empty space | Box select: left to right takes what is fully inside, right to left takes what is touched |
+| `L` | Switch box to lasso |
+| `2` `3` `4` `5` | Pick edges / faces / bodies / everything |
+| `Ctrl`+`2`…`4` | Convert the selection (edge → its faces, faces → body, …) |
+| `V` | Visible only / through the body |
+| `Esc` or right click | Clear the selection |
+| `Delete` | Delete the selected body, face, fillet or chamfer |
+
+### Direct editing
+
+Select and drag — no tool has to be started first.
+
+| Selected | Handle | Drag |
+|---|---|---|
+| Edges | Yellow dot on the edge | Outward — fillet; through zero — chamfer |
+| Faces | Dot on the face normal | Push or pull the face |
+| An existing fillet or chamfer | Its size dot | Change the size of that same step |
+
+While dragging: type a number for an exact size, `D` — fillet, `C` — chamfer. Release, then right click or `Enter` to accept, `Esc` to cancel. `Ctrl+Z` removes the whole step. The mouse pointer is hidden while a handle is dragged, so the handle stays under your hand.
+
+### Tool keys (CAD mode)
+
+| Key | Tool |
+|---|---|
+| `K` | Sketch |
+| `P` | Profile |
+| `E` | Extrude |
+| `H` | Hole |
+| `F` / `Shift+F` | Fillet / Chamfer |
+| `Q` / `W` / `Shift+E` | Boolean union / subtract / intersect: select the base body, then the tool bodies, then press the key |
+| `T` / `Shift+T` | Boolean: keep the tool bodies / swap base and tool |
+| `G` / `R` / `S` | Move / Rotate / Scale |
+| `C` | Radial menu |
+| `Alt+Z` | X-Ray |
+
+Inside a tool: left click or `Enter` accepts, right click or `Esc` cancels.
+
+### Move, rotate, scale
+
+Press `G`, `R` or `S`; the body follows the mouse.
+
+| Key | Action |
+|---|---|
+| `X` `Y` `Z` | Lock to an axis; press again to switch world → local → free |
+| `Shift`+`X` `Y` `Z` | Lock to the plane without that axis |
+| Digits | Exact value, for example `G` `X` `2.5` `Enter` |
+| `Ctrl` | Snap in steps |
+| `Shift` | Fine movement |
+
+### Drawing shapes
+
+The command bar has two box buttons: **Box from corner** and **Box from centre**. The same choice is in the box tool's panel (By corners / From centre / Cube).
+
+## Known limitations
+
+- No STEP import or export yet.
+- No surface tools (Patch, Loft, Thicken) yet.
+- Filleting several hundred edges at once takes seconds; the interface waits for it.
+- Array handles lag slightly behind the mouse pointer.
 
 ## Third-party components
 
