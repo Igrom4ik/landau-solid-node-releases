@@ -46,7 +46,7 @@ Landau Solid Node (LSN) adds real CAD solids to Houdini. Every operation is a na
 
 ## Download
 
-Get the installer from the [Releases](../../releases/latest) page: `LandauSolidNode-<version>-houdini22.0.508-win64.exe`.
+Get the installer from the [Releases](../../releases) page: `LandauSolidNode-<version>-houdini22.0.508-win64.exe`.
 
 This is an early development build. Expect rough edges; scenes made with it may need fixing in later versions.
 
