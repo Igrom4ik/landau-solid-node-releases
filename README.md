@@ -77,20 +77,26 @@ Camera navigation is standard Houdini: hold `Alt` (or `Space`) and drag with the
 
 `Tab` in the viewport opens the command search: type a name in English or Russian, `Enter` runs the command.
 
+The keys work in any keyboard layout. `Enter` in the viewport opens the handles of the current node.
+
 ### Selecting
 
 With no tool active you are in **LSN Select**.
 
 | Action | Result |
 |---|---|
-| Move the mouse | The edge, face or body under the cursor is highlighted |
-| Click / `Shift`+click / `Ctrl`+click | Select / add / remove |
+| Move the mouse | The part under the cursor gets a white outline |
+| Click a part | Select the whole part: blue outline and move arrows |
+| Click the selected part again | Select its face or edge under the cursor |
+| Double click | Select the whole part |
+| `Shift`+click / `Ctrl`+click | Add / remove |
+| Buttons at the top of the viewport | Choose what can be picked: edges, faces, bodies |
 | Drag on empty space | Box select: left to right takes what is fully inside, right to left takes what is touched |
 | `L` | Switch box to lasso |
-| `2` `3` `4` `5` | Pick edges / faces / bodies / everything |
+| `2` `3` `4` `5` | The same buttons from the keyboard: edges / faces / bodies / everything |
 | `Ctrl`+`2`…`4` | Convert the selection (edge → its faces, faces → body, …) |
-| `V` | Visible only / through the body |
-| `Esc` or right click | Clear the selection |
+| `V` | Visible only / through the body; in X-Ray (`Alt+Z`) hidden edges and faces can be picked |
+| `Esc`, right click or a click on empty space | Clear the selection, also in the scene tree |
 | `Delete` | Delete the selected body, face, fillet or chamfer |
 
 ### Direct editing
@@ -99,7 +105,8 @@ Select and drag — no tool has to be started first.
 
 | Selected | Handle | Drag |
 |---|---|---|
-| Edges | Yellow dot on the edge | Outward — fillet; through zero — chamfer |
+| Parts | Move arrows | Move all selected parts together |
+| Edges | Blue dot on the edge | Outward — fillet; through zero — chamfer |
 | Faces | Dot on the face normal | Push or pull the face |
 | An existing fillet or chamfer | Its size dot | Change the size of that same step |
 
@@ -120,11 +127,11 @@ While dragging: type a number for an exact size, `D` — fillet, `C` — chamfer
 | `C` | Radial menu |
 | `Alt+Z` | X-Ray |
 
-Inside a tool: left click or `Enter` accepts, right click or `Esc` cancels.
+Inside a tool: `Enter` or right click accepts, `Esc` cancels.
 
 ### Move, rotate, scale
 
-Press `G`, `R` or `S`; the body follows the mouse.
+Press `G`, `R` or `S`; every selected part follows the mouse, in one undo step. Left click, right click or `Enter` accepts, `Esc` cancels. With several parts in the scene and nothing selected, LSN asks you to pick one.
 
 | Key | Action |
 |---|---|
@@ -143,7 +150,10 @@ The command bar has two box buttons: **Box from corner** and **Box from centre**
 - No STEP import or export yet.
 - No surface tools (Patch, Loft, Thicken) yet.
 - Filleting several hundred edges at once takes seconds; the interface waits for it.
-- Array handles lag slightly behind the mouse pointer.
+- After an array is accepted with a right click, `Enter` may not reopen it and the first drag of its handle may be lost; repeat it.
+- In a four-view layout, part of the blue outline may turn black in the Front view while a part is moved.
+- Orbiting very heavy bodies in CAD mode is slower than in plain Houdini.
+- With CAD mode on, hidden copies of Houdini's Quick Start page stay in memory. If a program that reads window contents (a screen reader, for example) is running, Houdini may crash on them. Save your work often in that case.
 
 ## Third-party components
 
