@@ -162,6 +162,8 @@ Put the mouse over the viewport, press `Tab` and type `import` or `export`.
 - Filleting several hundred edges at once takes seconds; the interface waits for it.
 - In a four-view layout, part of the blue outline may turn black in the Front view while a part is moved.
 - Orbiting very heavy bodies in CAD mode is slower than in plain Houdini.
+- After typing a value into a parameter field, click in the viewport before pressing `Ctrl+Z`; until then the field may keep the key.
+- At 150 % interface scale the right end of the history timeline may be cut off.
 
 ## Third-party components
 
