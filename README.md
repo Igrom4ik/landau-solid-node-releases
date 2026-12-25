@@ -26,6 +26,7 @@ Landau Solid Node (LSN) adds real CAD solids to Houdini. Every operation is a na
 - **Surface analysis.** Zebra, curvature and X-Ray shading, plus length, radius and continuity measurements.
 - **VEX control.** Read faces and edges of a solid from VEX and drive operations with attributes.
 - **Game-ready output.** Convert the final body to a mesh with per-fillet segment counts and UVs.
+- **STEP exchange.** Import and export exact solids to work with Plasticity and other CAD programs.
 
 ## Gallery
 
@@ -43,6 +44,7 @@ Landau Solid Node (LSN) adds real CAD solids to Houdini. Every operation is a na
 | Arrays | Rectangular, Radial, Copy to Points |
 | Scripting | Topology, Tags, LSN Script |
 | Output | Mesh, UV |
+| Exchange | Import STEP, Export STEP |
 
 ## Download
 
@@ -145,15 +147,21 @@ Press `G`, `R` or `S`; every selected part follows the mouse, in one undo step. 
 
 The command bar has two box buttons: **Box from corner** and **Box from centre**. The same choice is in the box tool's panel (By corners / From centre / Cube).
 
+### STEP import and export
+
+Put the mouse over the viewport, press `Tab` and type `import` or `export`.
+
+- **Import STEP** asks for a `.step` / `.stp` file. Every solid becomes a separate body in its place, with its name; sizes follow the units of the file (1 Houdini unit = 1 m).
+- **Export STEP** opens a window: the file, the whole scene or the selected parts, the up axis, units and scale. It shows the final size before you write.
+- **Up axis.** Z by default for both, as in Plasticity and most CAD programs, so parts stand upright. If an imported part lies on its side, set **Up Axis in File** of the import node to Y.
+
 ## Known limitations
 
-- No STEP import or export yet.
+- STEP: colours, layers, materials, dimensions and the assembly tree are not read or written. Curves and polygons are not written.
 - No surface tools (Patch, Loft, Thicken) yet.
 - Filleting several hundred edges at once takes seconds; the interface waits for it.
-- After an array is accepted with a right click, `Enter` may not reopen it and the first drag of its handle may be lost; repeat it.
 - In a four-view layout, part of the blue outline may turn black in the Front view while a part is moved.
 - Orbiting very heavy bodies in CAD mode is slower than in plain Houdini.
-- With CAD mode on, hidden copies of Houdini's Quick Start page stay in memory. If a program that reads window contents (a screen reader, for example) is running, Houdini may crash on them. Save your work often in that case.
 
 ## Third-party components
 
@@ -162,5 +170,7 @@ The command bar has two box buttons: **Box from corner** and **Box from centre**
 | [Open CASCADE Technology](https://dev.opencascade.org/) 8.0.1 | LGPL 2.1 with Open CASCADE exception |
 | [PlaneGCS](https://github.com/FreeCAD/FreeCAD) (from FreeCAD) | LGPL 2.1 or later |
 | [Eigen](https://eigen.tuxfamily.org/) | MPL 2.0 |
+| [FreeType](https://freetype.org/) | FreeType License |
+| [zlib](https://zlib.net/), [bzip2](https://sourceware.org/bzip2/), [Brotli](https://github.com/google/brotli) | zlib, bzip2, MIT |
 
 Houdini is a trademark of Side Effects Software Inc. This project is not affiliated with SideFX or Plasticity.
